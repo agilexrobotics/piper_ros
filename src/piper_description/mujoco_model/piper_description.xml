@@ -17,7 +17,7 @@
         <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="base_link" />
         <body name="link1" pos="0 0 0.123">
             <inertial pos="0.000121505 0.000104632 -0.00438597" quat="0.486797 0.49897 -0.50059 0.513292" mass="0.215052" diaginertia="0.000116369 0.00010964 9.9555e-05" />
-            <joint name="joint1" pos="0 0 0" axis="0 0 1" limited="true" range="-2.618 2.168" damping="300"/>
+            <joint name="joint1" pos="0 0 0" axis="0 0 1" limited="true" range="-2.618 2.618" damping="300"/>
             <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link1" />
             <body name="link2" pos="0 0 0" quat="0.0356735 -0.0356786 -0.706207 -0.706205">
                 <inertial pos="0.198666 -0.0109269 0.00142122" quat="0.0189031 0.705267 -0.0456298 0.707219" mass="0.463914" diaginertia="0.00104423 0.0010069 0.000207486" />
@@ -57,10 +57,14 @@
             </body>
         </body>
     </worldbody>
+    <contact>
+        <!-- link1 sits in the base, so their collision hulls always touch and would block joint1 -->
+        <exclude body1="world" body2="link1"/>
+    </contact>
     <actuator>
         <position name="joint1" ctrllimited="true" ctrlrange="-2.618 2.618" joint="joint1" kp="10000" user="1" forcelimited="true" forcerange="-20000 20000"/>
         <position name="joint2" ctrllimited="true" ctrlrange="0 3.14158" joint="joint2" kp="2000" user="1" forcelimited="true" forcerange="-20000 20000"/>
-        <position name="joint3" ctrllimited="true" ctrlrange="-2.697 0" joint="joint3" kp="500" user="1" forcelimited="true" forcerange="-1000 1000"/>
+        <position name="joint3" ctrllimited="true" ctrlrange="-2.967 0" joint="joint3" kp="500" user="1" forcelimited="true" forcerange="-1000 1000"/>
         <position name="joint4" ctrllimited="true" ctrlrange="-1.832 1.832" joint="joint4" kp="50" user="1" forcelimited="true" forcerange="-70 70"/>
         <position name="joint5" ctrllimited="true" ctrlrange="-1.22 1.22" joint="joint5" kp="20" user="1" forcelimited="true" forcerange="-50 50"/>
         <position name="joint6" ctrllimited="true" ctrlrange="-3.14158 3.14158" joint="joint6" kp="5" user="1" forcelimited="true" forcerange="-6 6"/>
